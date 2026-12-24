@@ -27,7 +27,8 @@ a:focus-visible { outline: 4px solid var(--azul); outline-offset: 4px; }
 .texto { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
 nav a { line-height: 44px; }
-.marca { font-family: var(--titulos); font-size: 30px; line-height: 44px; text-decoration: none; }
+.logo { display: block; }
+.logo img { display: block; width: 170px; height: auto; }
 
 .boton { display: inline-block; padding: 16px 34px; border-radius: 999px; background: var(--rojo); color: #fff; font-weight: 700; font-size: 20px; text-decoration: none; box-shadow: 0 6px 0 var(--rojo-oscuro); }
 .boton:hover { background: #A3121F; }
@@ -35,7 +36,6 @@ nav a { line-height: 44px; }
 
 /* Cabecera */
 .cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-block: 20px; }
-.cabecera .marca { color: var(--rojo); }
 .cabecera nav a { font-weight: 700; text-decoration: none; }
 .cabecera nav a:hover { color: #A3121F; }
 
@@ -87,7 +87,8 @@ footer { background: var(--tinta); color: var(--crema); }
 footer .contenedor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 64px; padding-block: 48px; }
 .firma { flex: 1 1 380px; }
 .firma p { max-width: 460px; }
-.firma .marca, .firma a { color: var(--amarillo); }
+.firma .logo { margin-bottom: 16px; }
+.firma a { color: var(--amarillo); }
 .firma a { font-weight: 700; }
 footer a:focus-visible, .pop a:focus-visible { outline-color: var(--amarillo); }
 
