@@ -1,0 +1,47 @@
+---
+import '../styles/styles.css';
+import { sitio, contacto, estudio, redes, series } from '../data/mecato';
+
+const datos = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      name: sitio.nombre,
+      description: sitio.descripcion,
+      email: contacto.correo,
+      telephone: contacto.telefono,
+      sameAs: redes.map((red) => red.url),
+      parentOrganization: { '@type': 'Organization', name: estudio.nombre, url: estudio.url },
+    },
+    ...series.map((serie) => ({
+      '@type': 'CreativeWorkSeries',
+      name: serie.nombre,
+      description: serie.texto,
+      inLanguage: 'es',
+    })),
+  ],
+};
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{sitio.titulo}</title>
+<meta name="description" content={sitio.descripcion}>
+<meta property="og:title" content={sitio.nombre}>
+<meta property="og:description" content={sitio.descripcion}>
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFC917">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C81525'/%3E%3Cpath d='M22 15L50 32L22 49Z' fill='%23FFC917'/%3E%3C/svg%3E">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Versión en texto para agentes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;500;700&display=swap">
+<script is:inline type="application/ld+json" set:html={JSON.stringify(datos)} />
+</head>
+<body>
+  <slot />
+</body>
+</html>

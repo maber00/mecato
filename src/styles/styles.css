@@ -1,0 +1,96 @@
+/* Colores y tipografía de la marca */
+:root {
+  --amarillo: #FFC917;
+  --crema: #FFF3CC;
+  --rojo: #C81525;
+  --rojo-oscuro: #7E0A15;
+  --azul: #1B3FD6;
+  --tinta: #2A0E0A;
+  --titulos: "Bowlby One", Impact, sans-serif;
+  --textos: Outfit, system-ui, sans-serif;
+  /* Borde en zigzag de los empaques */
+  --zigzag: polygon(0.00% 10px, 3.57% 0px, 7.14% 10px, 10.71% 0px, 14.29% 10px, 17.86% 0px, 21.43% 10px, 25.00% 0px, 28.57% 10px, 32.14% 0px, 35.71% 10px, 39.29% 0px, 42.86% 10px, 46.43% 0px, 50.00% 10px, 53.57% 0px, 57.14% 10px, 60.71% 0px, 64.29% 10px, 67.86% 0px, 71.43% 10px, 75.00% 0px, 78.57% 10px, 82.14% 0px, 85.71% 10px, 89.29% 0px, 92.86% 10px, 96.43% 0px, 100.00% 10px, 100.00% calc(100% - 10px), 96.43% 100%, 92.86% calc(100% - 10px), 89.29% 100%, 85.71% calc(100% - 10px), 82.14% 100%, 78.57% calc(100% - 10px), 75.00% 100%, 71.43% calc(100% - 10px), 67.86% 100%, 64.29% calc(100% - 10px), 60.71% 100%, 57.14% calc(100% - 10px), 53.57% 100%, 50.00% calc(100% - 10px), 46.43% 100%, 42.86% calc(100% - 10px), 39.29% 100%, 35.71% calc(100% - 10px), 32.14% 100%, 28.57% calc(100% - 10px), 25.00% 100%, 21.43% calc(100% - 10px), 17.86% 100%, 14.29% calc(100% - 10px), 10.71% 100%, 7.14% calc(100% - 10px), 3.57% 100%, 0.00% calc(100% - 10px));
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--amarillo); color: var(--tinta); font: 18px/1.5 var(--textos); overflow-x: clip; }
+h1, h2, h3 { margin: 0; font-family: var(--titulos); font-weight: 400; line-height: 1.1; }
+h2 { font-size: clamp(30px, 3.6vw, 44px); }
+h3 { font-size: 26px; }
+p { margin: 0; }
+svg { display: block; width: 100%; height: auto; max-height: 620px; }
+a { color: inherit; }
+a:focus-visible { outline: 4px solid var(--azul); outline-offset: 4px; }
+
+.contenedor { max-width: 1200px; margin: 0 auto; padding: 80px 24px; }
+.texto { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
+nav a { line-height: 44px; }
+.marca { font-family: var(--titulos); font-size: 30px; line-height: 44px; text-decoration: none; }
+
+.boton { display: inline-block; padding: 16px 34px; border-radius: 999px; background: var(--rojo); color: #fff; font-weight: 700; font-size: 20px; text-decoration: none; box-shadow: 0 6px 0 var(--rojo-oscuro); }
+.boton:hover { background: #A3121F; }
+.boton:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--rojo-oscuro); }
+
+/* Cabecera */
+.cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-block: 20px; }
+.cabecera .marca { color: var(--rojo); }
+.cabecera nav a { font-weight: 700; text-decoration: none; }
+.cabecera nav a:hover { color: #A3121F; }
+
+/* Inicio */
+.inicio { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px; padding-block: 16px 72px; }
+.inicio .texto { flex: 1 1 440px; }
+.inicio .dibujo { flex: 1 1 400px; }
+.inicio h1 { font-size: clamp(32px, 4.3vw, 52px); line-height: 1.08; text-wrap: balance; }
+.inicio p { max-width: 460px; font-size: 21px; }
+
+/* Qué es Mecato */
+.que-es { background: var(--rojo); color: #fff; }
+.que-es .contenedor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px 64px; }
+.que-es h2 { flex: 1 1 280px; }
+.que-es p { flex: 2 1 480px; font-size: clamp(21px, 2.3vw, 28px); font-weight: 500; line-height: 1.4; }
+
+/* Series */
+.series { background: var(--crema); }
+.rejilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; margin-top: 40px; }
+.serie { display: flex; flex-direction: column; gap: 20px; }
+.serie p { font-size: 19px; }
+.empaque { padding: 34px 20px; background: var(--empaque); clip-path: var(--zigzag); }
+.foto { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 4; background: var(--fondo); color: var(--letra); font-weight: 700; text-align: center; }
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.serie-reina { --empaque: #D6246E; --fondo: #F9C6DB; --letra: #6B0A33; }
+.serie-justicia { --empaque: #1B3FD6; --fondo: #C9D3FA; --letra: #0E2280; }
+.serie-dinero { --empaque: #E8650A; --fondo: #FFD9B5; --letra: #6B2C00; }
+.serie-modi { --empaque: #0B7F6B; --fondo: #BFEBDD; --letra: #064A3E; }
+
+/* Pop si acaso */
+.pop { background: var(--azul); color: #fff; }
+.pop .contenedor { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px; }
+.pop .dibujo { flex: 1 1 420px; }
+.pop .texto { flex: 1 1 400px; gap: 20px; }
+.pop h2 { font-size: clamp(32px, 4vw, 50px); }
+.pop p { max-width: 460px; font-size: 22px; }
+.pop .etiqueta { padding: 6px 18px; border-radius: 999px; background: #fff; color: #132E9F; font-size: 18px; font-weight: 700; }
+
+/* Para marcas */
+.marcas .contenedor { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px; }
+.marcas h2 { flex: 1 1 460px; font-size: clamp(32px, 4.3vw, 52px); line-height: 1.08; text-wrap: balance; }
+.marcas .texto { flex: 1 1 400px; }
+.marcas p { font-size: 21px; }
+.marcas .datos { font-size: 18px; }
+.datos a { font-weight: 700; }
+
+/* Pie */
+footer { background: var(--tinta); color: var(--crema); }
+footer .contenedor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 64px; padding-block: 48px; }
+.firma { flex: 1 1 380px; }
+.firma p { max-width: 460px; }
+.firma .marca, .firma a { color: var(--amarillo); }
+.firma a { font-weight: 700; }
+footer a:focus-visible, .pop a:focus-visible { outline-color: var(--amarillo); }
+
+@media (max-width: 1000px) { .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .rejilla { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

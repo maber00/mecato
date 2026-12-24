@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Paquete from '../components/Paquete.astro';
+import PopSiAcaso from '../components/PopSiAcaso.astro';
+import Serie from '../components/Serie.astro';
+import { sitio, inicio, queEs, seccionSeries, series, pop, marcas, contacto, estudio, redes } from '../data/mecato';
+---
+<Base>
+  <header class="contenedor cabecera">
+    <a class="marca" href="#inicio">{sitio.nombre}</a>
+    <nav aria-label="Principal">
+      <a href="#series">Series</a>
+      <a href="#pop">{pop.nombre}</a>
+      <a href="#marcas">Para marcas</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="contenedor inicio">
+      <div class="texto">
+        <h1>{inicio.titulo}</h1>
+        <p>{inicio.texto}</p>
+        <a class="boton" href={contacto.whatsapp}>{contacto.boton}</a>
+      </div>
+      <div class="dibujo"><Paquete /></div>
+    </section>
+
+    <section class="que-es">
+      <div class="contenedor">
+        <h2>{queEs.titulo}</h2>
+        <p>{queEs.texto}</p>
+      </div>
+    </section>
+
+    <section id="series" class="series">
+      <div class="contenedor">
+        <h2>{seccionSeries}</h2>
+        <div class="rejilla">
+          {series.map((serie) => <Serie {...serie} />)}
+        </div>
+      </div>
+    </section>
+
+    <section id="pop" class="pop">
+      <div class="contenedor">
+        <div class="dibujo"><PopSiAcaso /></div>
+        <div class="texto">
+          <p class="etiqueta">{pop.estado}</p>
+          <h2>{pop.titulo}</h2>
+          <p>{pop.texto}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="marcas" class="marcas">
+      <div class="contenedor">
+        <h2>{marcas.titulo}</h2>
+        <div class="texto">
+          <p>{marcas.texto}</p>
+          <a class="boton" href={contacto.whatsapp}>{contacto.boton}</a>
+          <p class="datos">WhatsApp <strong>{contacto.telefono}</strong><br>Correo <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      <div class="firma">
+        <p class="marca">{sitio.nombre}</p>
+        <p>{estudio.antes}<a href={estudio.url}>{estudio.nombre}</a>{estudio.despues}</p>
+      </div>
+      <nav aria-label="Redes">
+        {redes.map((red) => <a href={red.url}>{red.nombre}</a>)}
+      </nav>
+    </div>
+  </footer>
+</Base>
