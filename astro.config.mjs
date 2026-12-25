@@ -1,4 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// Falta `site`: se agrega cuando Manuel confirme el dominio.
-export default defineConfig({});
+// Dirección provisional: cambiarla cuando Manuel confirme el dominio.
+// De aquí sale el enlace de la imagen para compartir (public/compartir.jpg).
+export default defineConfig({
+  site: 'https://mecato.vercel.app',
+});
