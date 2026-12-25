@@ -69,7 +69,7 @@ export const marcas = {
 };
 
 export const contacto = {
-  boton: 'Hablemos',
+  boton: 'Hablemos por WhatsApp',
   whatsapp: 'https://wa.me/573017872595',
   telefono: '+57 301 787 2595',
   correo: 'hola@srhide.com',
