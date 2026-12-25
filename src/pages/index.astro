@@ -57,8 +57,16 @@ import { sitio, inicio, queEs, seccionSeries, series, pop, marcas, contacto, est
     <section id="marcas" class="marcas">
       <div class="contenedor">
         <h2>{marcas.titulo}</h2>
+        <p>{marcas.texto}</p>
+        <div class="opciones">
+          {marcas.opciones.map((opcion) => (
+            <article class="opcion">
+              <h3>{opcion.titulo}</h3>
+              <p>{opcion.texto}</p>
+            </article>
+          ))}
+        </div>
         <div class="texto">
-          <p>{marcas.texto}</p>
           <a class="boton" href={contacto.whatsapp}>{contacto.boton}</a>
           <p class="datos">WhatsApp <strong>{contacto.telefono}</strong><br>Correo <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a></p>
         </div>

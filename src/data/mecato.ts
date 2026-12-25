@@ -55,7 +55,17 @@ export const pop = {
 
 export const marcas = {
   titulo: 'Entra desde el primer episodio.',
-  texto: 'Pauta en Pop si acaso y llega a quienes viven la cultura pop. Buscamos las primeras marcas.',
+  texto: 'Hay dos formas de hacer parte de Mecato.',
+  opciones: [
+    {
+      titulo: 'Dentro de la historia',
+      texto: 'Tu marca tiene un papel en la serie y le suma a la trama. No la interrumpe.',
+    },
+    {
+      titulo: 'Pauta en un canal',
+      texto: 'Tu marca acompaña el canal desde que nace. Empezamos con Pop si acaso.',
+    },
+  ],
 };
 
 export const contacto = {

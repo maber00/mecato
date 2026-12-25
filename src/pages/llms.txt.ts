@@ -25,6 +25,8 @@ ${pop.titulo} ${pop.texto}
 
 ${marcas.titulo} ${marcas.texto}
 
+${marcas.opciones.map((o) => `- **${o.titulo}**: ${o.texto}`).join('\n')}
+
 - [WhatsApp ${contacto.telefono}](${contacto.whatsapp})
 - [Correo ${contacto.correo}](mailto:${contacto.correo})
 
