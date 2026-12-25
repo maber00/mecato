@@ -43,6 +43,7 @@ nav a { line-height: 44px; }
 .inicio { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px; padding-block: 16px 72px; }
 .inicio .texto { flex: 1 1 440px; }
 .inicio .dibujo { flex: 1 1 400px; }
+.inicio .dibujo img { display: block; width: 100%; max-width: 592px; height: auto; margin: 0 auto; }
 .inicio h1 { font-size: clamp(32px, 4.3vw, 52px); line-height: 1.08; text-wrap: balance; }
 .inicio p { max-width: 460px; font-size: 21px; }
 
