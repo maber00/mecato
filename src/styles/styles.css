@@ -35,18 +35,18 @@ nav a { line-height: 44px; }
 .boton:hover { background: #A3121F; }
 .boton:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--rojo-oscuro); }
 
-/* Cabecera e inicio: un solo bloque oscuro */
-.cabecera, .inicio { display: flex; flex-wrap: wrap; align-items: center; background: var(--uva-oscura); color: var(--crema); box-shadow: 0 0 0 100vmax var(--uva-oscura); clip-path: inset(0 -100vmax); }
-.cabecera { justify-content: space-between; gap: 8px 32px; padding-block: 12px; }
+/* Cabecera e inicio: el tráiler va de fondo y el menú queda encima */
+body { position: relative; }
+.cabecera { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-block: 12px; color: var(--crema); }
 .cabecera img { display: block; width: auto; height: 72px; }
-.cabecera nav a { font-weight: 700; text-decoration: none; }
+.cabecera nav a { font-weight: 700; text-decoration: none; text-shadow: 0 1px 8px var(--uva-oscura); }
 .cabecera nav a:hover { color: var(--amarillo); }
-.inicio { gap: 32px; padding-block: 12px 56px; }
-.inicio .texto { flex: 1 1 520px; gap: 20px; position: relative; z-index: 1; }
-.inicio .dibujo { flex: 1 1 440px; position: relative; }
-/* La estrella del logo, gigante, detrás de la bolsa */
-.inicio .dibujo::before { content: ""; position: absolute; inset: -2% -9%; background: var(--fucsia); clip-path: polygon(50% 0, 62% 34%, 100% 50%, 62% 66%, 50% 100%, 38% 66%, 0 50%, 38% 34%); }
-.inicio .dibujo img { position: relative; display: block; width: 100%; max-width: 592px; height: auto; margin: 0 auto; }
+.inicio { position: relative; display: flex; align-items: center; min-height: clamp(560px, 56.25vw, 92svh); overflow: hidden; background: var(--uva-oscura); color: var(--crema); }
+.trailer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+/* Sombra para que el menú y el texto se lean sobre cualquier plano */
+.inicio::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(from var(--uva-oscura) r g b / .75), transparent 22%), linear-gradient(to right, rgb(from var(--uva-oscura) r g b / .92) 15%, rgb(from var(--uva-oscura) r g b / .65) 42%, transparent 65%); }
+.inicio .contenedor { position: relative; z-index: 1; width: 100%; padding-block: 120px 56px; }
+.inicio .texto { max-width: 600px; gap: 20px; }
 .inicio h1 { font-size: clamp(36px, 4.3vw, 62px); line-height: 1.08; color: var(--amarillo); text-wrap: balance; }
 .inicio p { max-width: 460px; font-size: 21px; }
 
@@ -109,16 +109,24 @@ footer .contenedor { display: flex; flex-wrap: wrap; justify-content: space-betw
 @media (hover: hover) { .serie:hover .empaque { transform: translateY(-10px) rotate(-1.5deg); } }
 @media (min-width: 1001px) { .serie h3 { min-height: 2.2em; } }
 @media (max-width: 1000px) {
-  .inicio .dibujo::before { inset: -2% 0; }
+  /* El video ocupa la parte de arriba y se funde con el texto de abajo */
+  .inicio { min-height: 0; }
+  .trailer { height: min(110vw, 600px); }
+  .inicio::after { height: calc(min(110vw, 600px) + 1px); bottom: auto; background: linear-gradient(to bottom, rgb(from var(--uva-oscura) r g b / .8), transparent 35%, transparent 60%, var(--uva-oscura)); }
+  .inicio .contenedor { padding-block: min(96vw, 500px) 40px; }
   .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 720px) { .opciones { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .opciones { grid-template-columns: minmax(0, 1fr); }
+}
 /* Celular */
 @media (max-width: 520px) {
   .contenedor { padding-block: 56px; }
   .cabecera { padding-block: 12px; }
-  .inicio { padding-block: 16px 40px; }
-  .inicio .texto, .inicio .dibujo { flex-basis: 100%; }
+  /* El menú ocupa dos líneas: el video empieza debajo para que se lea */
+  .trailer { top: 110px; height: 85vw; }
+  .inicio::after { height: calc(110px + 85vw + 1px); background: linear-gradient(to bottom, var(--uva-oscura) 125px, transparent 190px, transparent 65%, var(--uva-oscura)); }
+  .inicio .contenedor { padding-block: calc(110px + 72vw) 40px; }
   .rejilla { gap: 32px 16px; }
   .empaque { padding: 22px 10px; }
   .serie { gap: 12px; }
