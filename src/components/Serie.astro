@@ -23,7 +23,7 @@ const imagen = ruta && imagenes[ruta].default;
         <Image
           src={imagen}
           alt={nombre}
-          widths={[240, 480, 720, 960]}
+          widths={[240, 320, 400, 480, 720, 960]}
           sizes="(max-width: 520px) calc(50vw - 52px), (max-width: 1000px) calc(50vw - 78px), 230px"
         />
       ) : `Imagen de ${nombre}`}

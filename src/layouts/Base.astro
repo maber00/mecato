@@ -1,5 +1,7 @@
 ---
 import '../styles/styles.css';
+import fuenteTitulos from '../fonts/bowlby-one.woff2?url';
+import fuenteTextos from '../fonts/outfit.woff2?url';
 import { sitio, contacto, estudio, redes, series } from '../data/mecato';
 
 const datos = {
@@ -42,9 +44,9 @@ const datos = {
 <meta name="theme-color" content="#2E0520">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C81525'/%3E%3Cpath d='M22 15L50 32L22 49Z' fill='%23FFC917'/%3E%3C/svg%3E">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Versión en texto para agentes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;500;700&display=swap">
+<link rel="preload" href={fuenteTitulos} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={fuenteTextos} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/trailer.webp" as="image" type="image/webp" fetchpriority="high">
 <script is:inline type="application/ld+json" set:html={JSON.stringify(datos)} />
 </head>
 <body>
