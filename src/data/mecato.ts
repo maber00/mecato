@@ -75,6 +75,32 @@ export const contacto = {
   correo: 'hola@srhide.com',
 };
 
+// El calendario y la hoja de contactos son los mismos de srhide.com.
+// Las preguntas son propias de Mecato: quien llega quiere hacer parte o comprar.
+export const agenda = {
+  menu: 'Agendar',
+  titulo: 'Haz parte de Mecato',
+  texto: 'Agenda una reunión de 30 minutos y te contamos cómo entrar.',
+  campos: {
+    nombre: 'Nombre',
+    empresa: 'Marca o empresa',
+    correo: 'Email',
+    whatsapp: 'WhatsApp',
+    interes: '¿Qué te interesa?',
+    entrada: '¿Cómo quieres entrar?',
+  },
+  intereses: [...series.map((serie) => serie.nombre), pop.nombre, 'Todavía no sé'],
+  entradas: [...marcas.opciones.map((opcion) => opcion.titulo), 'Quiero comprar una serie', 'Todavía no sé'],
+  boton: 'Elegir horario',
+  tituloCalendario: 'Elige tu horario',
+  textoCalendario:
+    'Selecciona el día y hora que mejor te quede. La reunión dura 30 minutos y es por videollamada.',
+  enlace: 'Agendar reunión de 30 minutos',
+  calendario: 'https://cal.com/srhide/30min',
+  registro:
+    'https://script.google.com/macros/s/AKfycbwuBWKYTJntPnmd21Oc3GWIQqoAMYSUGxqKX8Qv3_7DV4G9gyfL7Tmoq-8OBPEI8xhtPg/exec',
+};
+
 export const estudio = {
   nombre: 'Sr. Hide',
   url: 'https://srhide.com/',

@@ -2,9 +2,10 @@
 import { Image } from 'astro:assets';
 import logo from '../../img/logo.webp';
 import Base from '../layouts/Base.astro';
+import Agendar from '../components/Agendar.astro';
 import PopSiAcaso from '../components/PopSiAcaso.astro';
 import Serie from '../components/Serie.astro';
-import { sitio, inicio, queEs, seccionSeries, series, pop, marcas, contacto, estudio, redes } from '../data/mecato';
+import { sitio, inicio, queEs, seccionSeries, series, pop, marcas, contacto, agenda, estudio, redes } from '../data/mecato';
 ---
 <Base>
   <header class="contenedor cabecera">
@@ -13,6 +14,7 @@ import { sitio, inicio, queEs, seccionSeries, series, pop, marcas, contacto, est
       <a href="#series">Series</a>
       <a href="#pop">{pop.nombre}</a>
       <a href="#marcas">Para marcas</a>
+      <a href="#agendar">{agenda.menu}</a>
     </nav>
   </header>
 
@@ -78,6 +80,8 @@ import { sitio, inicio, queEs, seccionSeries, series, pop, marcas, contacto, est
         </div>
       </div>
     </section>
+
+    <Agendar />
   </main>
 
   <footer>

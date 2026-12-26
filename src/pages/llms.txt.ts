@@ -1,5 +1,5 @@
 // Versión en texto de la página para agentes de IA (https://llmstxt.org).
-import { sitio, queEs, inicio, seccionSeries, series, pop, marcas, contacto, estudio, redes } from '../data/mecato';
+import { sitio, queEs, inicio, seccionSeries, series, pop, marcas, contacto, agenda, estudio, redes } from '../data/mecato';
 
 const texto = `# ${sitio.nombre}
 
@@ -27,6 +27,7 @@ ${marcas.titulo} ${marcas.texto}
 
 ${marcas.opciones.map((o) => `- **${o.titulo}**: ${o.texto}`).join('\n')}
 
+- [${agenda.enlace}](${agenda.calendario})
 - [WhatsApp ${contacto.telefono}](${contacto.whatsapp})
 - [Correo ${contacto.correo}](mailto:${contacto.correo})
 

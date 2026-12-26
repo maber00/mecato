@@ -1,0 +1,91 @@
+---
+// El formulario guarda el contacto en la hoja de Sr. Hide y luego abre su
+// calendario de Cal.com con los datos ya puestos.
+import { agenda } from '../data/mecato';
+const { campos } = agenda;
+---
+<section id="agendar" class="agendar">
+  <div class="contenedor">
+    <div class="texto">
+      <h2>{agenda.titulo}</h2>
+      <p>{agenda.texto}</p>
+    </div>
+    <div class="panel" id="agenda-panel" data-registro={agenda.registro} data-calendario={agenda.calendario}>
+      <form id="agenda-formulario">
+        <label>{campos.nombre}<input name="name" autocomplete="name" required></label>
+        <label>{campos.empresa}<input name="company" autocomplete="organization"></label>
+        <label>{campos.correo}<input name="email" type="email" autocomplete="email" required></label>
+        <label>{campos.whatsapp}<input name="phone" type="tel" autocomplete="tel"></label>
+        <label class="ancho">{campos.interes}
+          <select name="interes">
+            <option value="">Elige una opción</option>
+            {agenda.intereses.map((opcion) => <option>{opcion}</option>)}
+          </select>
+        </label>
+        <label class="ancho">{campos.entrada}
+          <select name="entrada">
+            <option value="">Elige una opción</option>
+            {agenda.entradas.map((opcion) => <option>{opcion}</option>)}
+          </select>
+        </label>
+        <button class="boton ancho" type="submit">{agenda.boton}</button>
+        <noscript><p class="ancho"><a href={agenda.calendario}>{agenda.enlace}</a></p></noscript>
+      </form>
+      <div id="agenda-calendario" hidden>
+        <h3 tabindex="-1">{agenda.tituloCalendario}</h3>
+        <p>{agenda.textoCalendario}</p>
+        <iframe title={agenda.tituloCalendario}></iframe>
+        <p><a href={agenda.calendario} target="_blank" rel="noopener">{agenda.enlace}</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const panel = document.getElementById('agenda-panel')!;
+  const formulario = document.getElementById('agenda-formulario') as HTMLFormElement;
+  const calendario = document.getElementById('agenda-calendario')!;
+
+  formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const datos = Object.fromEntries(
+      [...new FormData(formulario)].map(([clave, valor]) => [clave, String(valor).trim()]),
+    );
+    const interes = datos.interes || 'Sin responder';
+    const entrada = datos.entrada || 'Sin responder';
+    // La hoja es la de srhide.com: se respetan sus columnas y se marca el origen.
+    const registro = {
+      name: datos.name,
+      company: datos.company,
+      area: '',
+      role: '',
+      email: datos.email,
+      phone: datos.phone,
+      need: entrada,
+      message: `[Mecato] Le interesa: ${interes}`,
+    };
+
+    // Si el registro falla, la persona igual puede agendar.
+    fetch(panel.dataset.registro!, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(registro),
+    }).catch(() => {});
+
+    const url = new URL(panel.dataset.calendario!);
+    url.search = new URLSearchParams({
+      embed: 'true',
+      theme: 'dark',
+      name: datos.name,
+      email: datos.email,
+      notes: `[Mecato] Empresa: ${datos.company} | WhatsApp: ${datos.phone} | Le interesa: ${interes} | Cómo quiere entrar: ${entrada}`,
+    }).toString().replaceAll('+', '%20');
+    calendario.querySelector('iframe')!.src = url.href;
+
+    formulario.hidden = true;
+    calendario.hidden = false;
+    calendario.querySelector('h3')!.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: 'start' });
+  });
+</script>

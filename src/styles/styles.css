@@ -102,6 +102,24 @@ body { position: relative; }
 .datos a { font-weight: 700; }
 .que-es a:focus-visible, .marcas a:focus-visible { outline-color: var(--uva); }
 
+/* Agendar */
+.agendar { background: var(--uva); color: var(--crema); }
+.agendar .contenedor { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 64px; }
+.agendar .texto { flex: 1 1 320px; }
+.agendar h2 { font-size: clamp(36px, 5vw, 68px); line-height: 1.2; color: var(--amarillo); }
+.agendar .texto p { font-size: 21px; }
+.panel { flex: 2 1 480px; padding: 36px; background: var(--uva-oscura); scroll-margin-top: 16px; }
+.panel h3 { font-size: 22px; color: var(--amarillo); outline: none; }
+.panel form:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.panel .ancho { grid-column: 1 / -1; }
+.panel label { font-weight: 700; }
+.panel input, .panel select { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border: 2px solid transparent; border-radius: 8px; background: var(--crema); color: var(--uva); font: 400 18px/1.4 var(--textos); }
+.panel select { height: 53px; }
+.panel :is(input, select):focus-visible { outline: 4px solid var(--amarillo); outline-offset: 2px; }
+.panel button { border: 0; font-family: inherit; cursor: pointer; }
+.panel iframe { display: block; width: 100%; height: 940px; margin: 20px 0; border: 0; }
+.panel h3 + p { margin-top: 12px; }
+
 /* Pie */
 footer { background: var(--uva-oscura); color: var(--crema); }
 footer .contenedor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 64px; padding-block: 48px; }
@@ -121,12 +139,15 @@ footer .contenedor { display: flex; flex-wrap: wrap; justify-content: space-betw
   .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
-  .opciones { grid-template-columns: minmax(0, 1fr); }
+  .opciones, .panel form:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: 28px 20px; }
+  .panel iframe { height: 760px; }
 }
 /* Celular */
 @media (max-width: 520px) {
   .contenedor { padding-block: 56px; }
   .cabecera { padding-block: 12px; }
+  .cabecera nav { gap: 0 3.2vw; font-size: clamp(13px, 3.9vw, 16px); }
   /* El menú ocupa dos líneas: el video empieza debajo para que se lea */
   .trailer { top: 110px; height: 85vw; }
   .inicio::after { height: calc(110px + 85vw + 1px); background: linear-gradient(to bottom, var(--uva-oscura) 125px, transparent 190px, transparent 65%, var(--uva-oscura)); }
